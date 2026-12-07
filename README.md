@@ -17,8 +17,3 @@
 * `7-calidad.md` — Indicadores antes/después, pruebas y revisión de código
 ```
 
-<ElicitationsGroup message="¿Qué te paso a continuación para dejar el repo completo?">
-  <Elicitation label="Dame script Python y workflow" query="Pásame ya el código en Python y el workflow de GitHub Actions para la carpeta /flujo y 6-flujo.md."/>
-  <Elicitation label="Dame 6-flujo.md y 7-calidad.md" query="Pásame 6-flujo.md y 7-calidad.md listos para copiar y pegar en el repositorio."/>
-  <Elicitation label="No me deja editar README" query="Hago clic en el lápiz de README.md pero no se abre el editor o no me guarda los cambios."/>
-</ElicitationsGroup>
