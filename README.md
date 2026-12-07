@@ -5,7 +5,7 @@
 | **Cliente** | Gimnasio Bunker Gym |
 | **Proceso automatizado** | Cobranza de mensualidades con recordatorios (-3, 0 y +3 días), registro de comprobantes, suspensión a los 10 días y pagos parciales |
 | **Equipo (Caso 07)** | Miguel Angel Alvizo Coronado · Andrés Molina Espinoza |
-| **Video** | [Pendiente - liga del video de 2 minutos] |
+| **Video** | [] |
 
 ## Evidencias del repositorio
 
