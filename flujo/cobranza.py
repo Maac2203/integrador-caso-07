@@ -56,14 +56,55 @@ def limpiar_numero(texto: str) -> float:
     return float(texto.replace("$", "").replace(",", "").strip())
 
 
-def enviar_correo(destinatario: str, asunto: str, cuerpo: str) -> str:
+def construir_html(
+    titulo: str,
+    badge: str,
+    color_acento: str,
+    nombre: str,
+    id_socio: str,
+    saldo: float,
+    vence_str: str,
+    mensaje_extra: str,
+) -> str:
+    return f"""
+    <div style="font-family: Arial, Helvetica, sans-serif; max-width: 520px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; background: #ffffff;">
+      <div style="background: #0f172a; color: #ffffff; padding: 18px 22px;">
+        <div style="font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #94a3b8;">Bunker Gym • Control de Membresías</div>
+        <h2 style="margin: 6px 0 0; font-size: 20px; font-weight: 700;">{titulo}</h2>
+      </div>
+      <div style="padding: 22px; color: #1e293b; line-height: 1.55;">
+        <span style="display: inline-block; background: {color_acento}; color: #ffffff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 14px;">
+          {badge}
+        </span>
+        <p style="margin: 0 0 12px;">Hola <strong>{nombre}</strong> (<code>{id_socio}</code>),</p>
+        <p style="margin: 0 0 16px;">{mensaje_extra}</p>
+        <table style="width: 100%; border-collapse: collapse; background: #f8fafc; border-radius: 8px; overflow: hidden; margin-bottom: 16px;">
+          <tr>
+            <td style="padding: 10px 14px; border-bottom: 1px solid #e2e8f0; color: #64748b;">Saldo pendiente</td>
+            <td style="padding: 10px 14px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 700; color: #0f172a;">${saldo:.2f}</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px 14px; color: #64748b;">Fecha de vencimiento</td>
+            <td style="padding: 10px 14px; text-align: right; font-weight: 700; color: #0f172a;">{vence_str}</td>
+          </tr>
+        </table>
+        <p style="margin: 0; font-size: 13px; color: #64748b;">Si ya realizaste tu pago en recepción o transferencia, ignora este aviso o compártenos tu comprobante.</p>
+      </div>
+    </div>
+    """
+
+
+def enviar_correo(destinatario: str, asunto: str, texto_plano: str, html_cuerpo: str) -> str:
     if not gmail_user or not gmail_pass or not destinatario or destinatario.endswith("@example.com"):
         return "Omitido (sin credenciales o correo de ejemplo)"
+
     msg = EmailMessage()
     msg["Subject"] = asunto
-    msg["From"] = gmail_user
+    msg["From"] = f"Bunker Gym Cobranza <{gmail_user}>"
     msg["To"] = destinatario
-    msg.set_content(cuerpo)
+    msg.set_content(texto_plano)
+    msg.add_alternative(html_cuerpo, subtype="html")
+
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
         smtp.login(gmail_user, gmail_pass)
         smtp.send_message(msg)
@@ -118,17 +159,47 @@ for socio in socios.values():
 
     if saldo > 0 and dias_atraso >= 10:
         socio["estado"] = "Suspendido"
+        texto_plano = (
+            f"Hola {socio['nombre']}, tu membresía presenta {dias_atraso} días de atraso "
+            f"con saldo de ${saldo:.2f} y ha pasado a estado Suspendido."
+        )
+        html_cuerpo = construir_html(
+            titulo="Membresía suspendida por atraso",
+            badge="SUSPENDIDO",
+            color_acento="#dc2626",
+            nombre=socio["nombre"],
+            id_socio=socio["id_socio"],
+            saldo=saldo,
+            vence_str=socio["fecha_vencimiento"].isoformat(),
+            mensaje_extra=f"Tu membresía acumula <strong>{dias_atraso} días de atraso</strong> sin liquidar y por política del gimnasio ha pasado a estado <strong>Suspendido</strong>.",
+        )
         st = enviar_correo(
             socio["correo"],
             "Bunker Gym — Aviso de suspensión de membresía",
-            f"Hola {socio['nombre']}, tu membresía presenta {dias_atraso} días de atraso con saldo de ${saldo:.2f} y ha pasado a estado Suspendido.",
+            texto_plano,
+            html_cuerpo,
         )
         suspensiones.append(f"{socio['nombre']} ({socio['id_socio']}) - {dias_atraso}d - ${saldo:.2f} [Correo: {st}]")
     elif saldo > 0 and dias_atraso in (-3, 0, 3):
+        texto_plano = (
+            f"Hola {socio['nombre']}, te recordamos tu saldo pendiente de ${saldo:.2f} "
+            f"con vencimiento {socio['fecha_vencimiento'].isoformat()}."
+        )
+        html_cuerpo = construir_html(
+            titulo="Recordatorio de mensualidad",
+            badge=f"DÍA RELATIVO: {dias_atraso:+d}",
+            color_acento="#2563eb",
+            nombre=socio["nombre"],
+            id_socio=socio["id_socio"],
+            saldo=saldo,
+            vence_str=socio["fecha_vencimiento"].isoformat(),
+            mensaje_extra="Te compartimos el estado actual de tu mensualidad para mantener tu acceso sin contratiempos.",
+        )
         st = enviar_correo(
             socio["correo"],
             "Bunker Gym — Recordatorio de pago de mensualidad",
-            f"Hola {socio['nombre']}, te recordamos tu saldo pendiente de ${saldo:.2f} con vencimiento {socio['fecha_vencimiento'].isoformat()}.",
+            texto_plano,
+            html_cuerpo,
         )
         recordatorios.append(f"{socio['nombre']} ({socio['id_socio']}) - Día {dias_atraso} - ${saldo:.2f} [Correo: {st}]")
     elif saldo == 0.0:
