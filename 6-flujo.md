@@ -1,6 +1,6 @@
 # Misión 6. Prueba de funcionamiento — Bunker Gym (Caso 07)
 
-El flujo corre automáticamente en la nube con **GitHub Actions** ejecutando `flujo/cobranza.py` en **puro Python** sobre los archivos de `flujo/` (sin computadoras encendidas ni páginas web)[cite: 10, 19, 21, 23].
+El flujo corre automáticamente en la nube con **GitHub Actions** ejecutando `flujo/cobranza.py` en **puro Python** sobre los archivos de `flujo/` (sin computadoras encendidas ni páginas web)[cite: 10, 19, 21, 23]..
 
 ```mermaid
 flowchart TD
