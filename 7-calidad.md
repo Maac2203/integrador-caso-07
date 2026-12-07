@@ -23,7 +23,7 @@
 | **P9** | **RNF2** | Revisión de `flujo/cobranza.py` y `.github/workflows/cobranza.yml` | Sin contraseñas ni tokens en código | Sin credenciales en texto plano | Sí |
 | **P10** | **RNF3** | Repositorio en GitHub con archivos, workflow y commits | Archivos y versiones presentes con commits del equipo | Archivos subidos y trazables en GitHub | Sí |
 
-## Revisión de código
+## Revisión de código.
 
 | Revisión | Sí / No | Dónde (archivo y línea) | Commit de la corrección |
 |---|---|---|---|
