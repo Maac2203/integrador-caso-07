@@ -15,5 +15,4 @@
 * `5-herramientas.md` — Comparación de opciones, stack en Python y decisiones de diseño
 * `6-flujo.md` y `/flujo` — Flujo de automatización, código en Python y workflow en la nube
 * `7-calidad.md` — Indicadores antes/después, pruebas y revisión de código
-```
 
