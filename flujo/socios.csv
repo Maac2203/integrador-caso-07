@@ -1,7 +1,7 @@
 id_socio,nombre,correo,monto_mensualidad,saldo_pendiente,fecha_vencimiento,estado
 S01,Carlos Mendoza,carlos.mendoza.prueba@example.com,500.00,500.00,2026-12-10,Pendiente
 S02,Lucia Herrera,lucia.herrera.prueba@example.com,500.00,500.00,2026-12-07,Pendiente
-S03,Diego Navarro,diego.navarro.prueba@example.com,500.00,100.00,2026-12-04,Parcial
+S03,Diego Navarro,diego.navarro.prueba@example.com,500.00,0.00,2026-12-04,Pagado
 S04,Sofia Paredes,sofia.paredes.prueba@example.com,500.00,500.00,2026-11-25,Suspendido
 S05,Mateo Rios,mateo.rios.prueba@example.com,500.00,0.00,2026-11-24,Pagado
 S06,Valeria Cruz,valeria.cruz.prueba@example.com,500.00,0.00,2026-12-07,Pagado
