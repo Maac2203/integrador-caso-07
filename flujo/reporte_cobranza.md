@@ -2,11 +2,11 @@
 Fecha de ejecución: 2026-12-07
 
 ## Recordatorios (-3, 0, +3 días)
-- Carlos Mendoza (S01) - Día relativo -3 - Saldo: $500.00
-- Lucia Herrera (S02) - Día relativo 0 - Saldo: $500.00
+- Carlos Mendoza (S01) - Día -3 - $500.00 [Correo: Omitido (sin credenciales o correo de ejemplo)]
+- Miguel Angel (S02) - Día 0 - $500.00 [Correo: Enviado]
 
 ## Suspensiones (>= 10 días sin liquidar)
-- Sofia Paredes (S04) - 12 días de atraso - Saldo: $500.00
+- Sofia Paredes (S04) - 12d - $500.00 [Correo: Omitido (sin credenciales o correo de ejemplo)]
 
 ## Errores detectados
 - Error en pago P03: El monto del pago debe ser mayor a 0
@@ -14,7 +14,7 @@ Fecha de ejecución: 2026-12-07
 
 ## Estado final de socios
 - S01 Carlos Mendoza: Pendiente | Saldo: $500.00
-- S02 Lucia Herrera: Pendiente | Saldo: $500.00
+- S02 Miguel Angel: Pendiente | Saldo: $500.00
 - S03 Diego Navarro: Pagado | Saldo: $0.00
 - S04 Sofia Paredes: Suspendido | Saldo: $500.00
 - S05 Mateo Rios: Pagado | Saldo: $0.00
