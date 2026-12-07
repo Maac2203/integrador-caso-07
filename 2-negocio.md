@@ -20,4 +20,4 @@
 * **Operaciones por semana:** **50 operaciones por semana** (recordatorios preventivos, de vencimiento, de atraso, registro de abonos y revisiones de suspensión).
 * **Cálculo semanal:** `6 minutos × 50 operaciones = 300 minutos (5 horas a la semana)`.
 * **Tiempo con el flujo automatizado:** **10 minutos a la semana** (solo supervisión del reporte final y excepciones).
-* **Ahorro neto estimado:** **290 minutos (4 horas y 50 minutos) por semana**, equivalentes a **~19.3 horas al mes**, eliminando errores de cálculo en pagos parciales y fugas de ingresos por accesos vencidos.
+* **Ahorro neto estimado:** **290 minutos (4 horas y 50 minutos) por semana**, equivalentes a **~19.3 horas al mes**, eliminando errores de cálculo en pagos parciales y fugas de ingresos por accesos vencidos..
