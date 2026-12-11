@@ -1,12 +1,11 @@
 # Reporte de Cobranza — Bunker Gym
-Fecha de ejecución: 2026-12-10
+Fecha de ejecución: 2026-12-11
 
 ## Recordatorios (-3, 0, +3 días)
-- Carlos Mendoza (S01) - Día 0 - $500.00 [Correo: Omitido (sin credenciales o correo de ejemplo)]
-- Miguel Angel (S02) - Día 3 - $500.00 [Correo: Enviado]
+- Ninguno
 
 ## Suspensiones (>= 10 días sin liquidar)
-- Sofia Paredes (S04) - 15d - $500.00 [Correo: Omitido (sin credenciales o correo de ejemplo)]
+- Sofia Paredes (S04) - 16d - $500.00 [Correo: Omitido (sin credenciales o correo de ejemplo)]
 
 ## Errores detectados
 - Error en pago P03: El monto del pago debe ser mayor a 0
