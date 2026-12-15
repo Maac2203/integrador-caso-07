@@ -1,11 +1,11 @@
 # Reporte de Cobranza — Bunker Gym
-Fecha de ejecución: 2026-12-14
+Fecha de ejecución: 2026-12-15
 
 ## Recordatorios (-3, 0, +3 días)
 - Ninguno
 
 ## Suspensiones (>= 10 días sin liquidar)
-- Sofia Paredes (S04) - 19d - $500.00 [Correo: Omitido (sin credenciales o correo de ejemplo)]
+- Sofia Paredes (S04) - 20d - $500.00 [Correo: Omitido (sin credenciales o correo de ejemplo)]
 
 ## Errores detectados
 - Error en pago P03: El monto del pago debe ser mayor a 0
