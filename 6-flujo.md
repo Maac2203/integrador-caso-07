@@ -8,7 +8,7 @@ flowchart TD
     B --> C{"¿Datos válidos?"}
     C -- "No" --> D["Anotar error y seguir con el lote"]
     C -- "Sí" --> E["Aplicar pago parcial (Pagado solo si saldo == 0)"]
-    D --> F["Revisar días respecto a vencimiento"]
+    D --> F["Revisar días vencimiento"]
     E --> F
     F --> G{"¿Atraso >= 10 días y saldo > 0?"}
     G -- "Sí" --> H["Marcar Suspendido y avisar"]
