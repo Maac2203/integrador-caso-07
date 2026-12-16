@@ -1,10 +1,10 @@
 # Misión 6. Prueba de funcionamiento — Bunker Gym (Caso 07)
 
-El flujo corre automáticamente en la nube con **GitHub Actions** ejecutando `flujo/cobranza.py` en **puro Python** sobre los archivos de `flujo/` (sin computadoras encendidas ni páginas web)[cite: 10, 19, 21, 23]..
+El flujo corre automáticamente en la nube con **GitHub Actions** ejecutando `flujo/cobranza.py` en **puro Python** conectado a Google Sheets y respaldando resultados en `flujo/` (sin computadoras encendidas ni páginas web).
 
 ```mermaid
 flowchart TD
-    A["Disparador en GitHub Actions"] --> B["Leer socios.csv y pagos.csv"]
+    A["Disparador en GitHub Actions"] --> B["Leer Google Sheets (Socios y Pagos)"]
     B --> C{"¿Datos válidos?"}
     C -- "No" --> D["Anotar error y seguir con el lote"]
     C -- "Sí" --> E["Aplicar pago parcial (Pagado solo si saldo == 0)"]
@@ -15,7 +15,6 @@ flowchart TD
     G -- "No" --> I{"¿Días en -3, 0 o +3 con saldo > 0?"}
     I -- "Sí" --> J["Generar recordatorio"]
     I -- "No" --> K["Sin aviso extra"]
-    H --> L["Guardar cambios y reporte_cobranza.md"]
+    H --> L["Guardar cambios, socios.csv y reporte_cobranza.md"]
     J --> L
     K --> L
-```
