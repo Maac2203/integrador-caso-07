@@ -1,11 +1,12 @@
 # Reporte de Cobranza — Bunker Gym
-Fecha de ejecución: 2026-12-16
+Fecha de ejecución: 2026-12-17
 
 ## Recordatorios (-3, 0, +3 días)
 - Ninguno
 
 ## Suspensiones (>= 10 días sin liquidar)
-- Sofia Paredes (S04) - 21d - $500.00 [Correo: Omitido (sin credenciales o correo de ejemplo)]
+- Miguel Angel (S02) - 10d - $500.00 [Correo: Enviado]
+- Sofia Paredes (S04) - 22d - $500.00 [Correo: Omitido (sin credenciales o correo de ejemplo)]
 
 ## Errores detectados
 - Error en pago P03: El monto del pago debe ser mayor a 0
@@ -13,7 +14,7 @@ Fecha de ejecución: 2026-12-16
 
 ## Estado final de socios
 - S01 Carlos Mendoza: Pendiente | Saldo: $500.00
-- S02 Miguel Angel: Pendiente | Saldo: $500.00
+- S02 Miguel Angel: Suspendido | Saldo: $500.00
 - S03 Diego Navarro: Pagado | Saldo: $0.00
 - S04 Sofia Paredes: Suspendido | Saldo: $500.00
 - S05 Mateo Rios: Pagado | Saldo: $0.00
